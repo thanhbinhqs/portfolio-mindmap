@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   Base & Theme
+   ============================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface-dark text-white font-sans;
+  overflow: hidden;
+}
+
+/* =============================================
+   Custom Scrollbar
+   ============================================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+/* =============================================
+   React Flow Overrides
+   ============================================= */
+.react-flow {
+  background: transparent !important;
+}
+
+.react-flow__background {
+  background: transparent !important;
+}
+
+.react-flow__controls {
+  @apply hidden;
+}
+
+.react-flow__attribution {
+  @apply hidden !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke-width: 3;
+}
+
+.react-flow__node {
+  cursor: pointer !important;
+  will-change: transform, opacity;
+}
+
+/* =============================================
+   Neon Glow Animations
+   ============================================= */
+@layer utilities {
+  .neon-glow-cyan {
+    box-shadow:
+      0 0 15px rgba(0, 240, 255, 0.3),
+      0 0 30px rgba(0, 240, 255, 0.1),
+      inset 0 1px 0 rgba(0, 240, 255, 0.2);
+  }
+
+  .neon-glow-purple {
+    box-shadow:
+      0 0 15px rgba(168, 85, 247, 0.3),
+      0 0 30px rgba(168, 85, 247, 0.1),
+      inset 0 1px 0 rgba(168, 85, 247, 0.2);
+  }
+
+  .neon-glow-green {
+    box-shadow:
+      0 0 15px rgba(16, 185, 129, 0.3),
+      0 0 30px rgba(16, 185, 129, 0.1),
+      inset 0 1px 0 rgba(16, 185, 129, 0.2);
+  }
+
+  .neon-glow-amber {
+    box-shadow:
+      0 0 15px rgba(245, 158, 11, 0.3),
+      0 0 30px rgba(245, 158, 11, 0.1),
+      inset 0 1px 0 rgba(245, 158, 11, 0.2);
+  }
+
+  .neon-glow-pink {
+    box-shadow:
+      0 0 15px rgba(236, 72, 153, 0.3),
+      0 0 30px rgba(236, 72, 153, 0.1),
+      inset 0 1px 0 rgba(236, 72, 153, 0.2);
+  }
+
+  .pulse-root {
+    animation: pulseRoot 2.5s ease-in-out infinite;
+  }
+}
+
+@keyframes pulseRoot {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(0, 240, 255, 0.3),
+      0 0 40px rgba(0, 240, 255, 0.1),
+      0 0 60px rgba(0, 240, 255, 0.05),
+      inset 0 0 20px rgba(0, 240, 255, 0.05);
+  }
+  50% {
+    box-shadow:
+      0 0 30px rgba(0, 240, 255, 0.5),
+      0 0 60px rgba(0, 240, 255, 0.2),
+      0 0 90px rgba(0, 240, 255, 0.1),
+      inset 0 0 30px rgba(0, 240, 255, 0.1);
+  }
+}
+
+/* =============================================
+   Glassmorphism
+   ============================================= */
+.glass-panel {
+  @apply backdrop-blur-xl bg-white/5 border border-white/10;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass-panel-strong {
+  @apply backdrop-blur-2xl bg-surface-dark/80 border border-white/10;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* =============================================
+   Cyber Grid Background
+   ============================================= */
+.cyber-bg {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* =============================================
+   Loading Screen
+   ============================================= */
+.loading-screen {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-surface-dark;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 240, 255, 0.1);
+  border-top-color: #00f0ff;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =============================================
+   Mobile Bottom Sheet
+   ============================================= */
+.bottom-sheet {
+  @apply fixed bottom-0 left-0 right-0 z-40;
+  border-radius: 20px 20px 0 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.bottom-sheet-handle {
+  width: 40px;
+  height: 4px;
+  @apply bg-white/20 rounded-full mx-auto mb-4;
+}
+
+/* =============================================
+   Tech Badge Animation
+   ============================================= */
+.tech-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-mono;
+  @apply bg-white/5 border border-white/10 text-white/80;
+  transition: all 0.3s ease;
+}
+
+.tech-badge:hover {
+  @apply bg-white/10 border-white/20;
+  transform: translateY(-1px);
+}
