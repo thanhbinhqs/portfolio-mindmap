@@ -6,6 +6,7 @@ import ReactFlow, {
   ReactFlowProvider,
   ReactFlowInstance,
   Background,
+  BackgroundVariant,
   useReactFlow,
   SelectionMode,
 } from 'reactflow';
@@ -230,7 +231,7 @@ const FlowInner: React.FC<{
         className="cyber-bg"
       >
         <Background
-          variant="dots"
+          variant={BackgroundVariant.Dots}
           gap={30}
           size={1}
           color="rgba(0, 240, 255, 0.06)"
