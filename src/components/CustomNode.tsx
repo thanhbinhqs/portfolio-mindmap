@@ -150,6 +150,18 @@ const CustomNode: React.FC<{ data: MindMapNodeData }> = ({ data }) => {
       )}
 
       {/* Connection Handles */}
+      {isRoot && (
+        <Handle
+          type="source"
+          position={Position.Bottom}
+          style={{
+            background: 'transparent',
+            border: 'none',
+            width: 0,
+            height: 0,
+          }}
+        />
+      )}
       {!isRoot && (
         <Handle
           type="target"

@@ -15,6 +15,7 @@ import { gsap } from 'gsap';
 import { motion } from 'framer-motion';
 
 import CustomNode from './CustomNode';
+import StarField from './StarField';
 import { allNodes, allEdges } from '../data/mindmap-data';
 import { MindMapNodeData } from '../types';
 
@@ -34,9 +35,22 @@ const FlowInner: React.FC<{
   const [nodes, setNodes, onNodesChange] = useNodesState(allNodes);
   const [edges, , onEdgesChange] = useEdgesState(allEdges);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
   const rfInstance = useReactFlow();
   const initialAnimationDone = useRef(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  /* ─── Mouse tracking for parallax ─────── */
+  useEffect(() => {
+    const handleMouse = (e: MouseEvent) => {
+      setMousePos({
+        x: e.clientX / window.innerWidth,
+        y: e.clientY / window.innerHeight,
+      });
+    };
+    window.addEventListener('mousemove', handleMouse);
+    return () => window.removeEventListener('mousemove', handleMouse);
+  }, []);
 
   /* ─── Initialize handlers in node data on mount ─── */
   useEffect(() => {
@@ -192,6 +206,12 @@ const FlowInner: React.FC<{
 
   return (
     <div className="w-full h-full relative">
+      {/* Star Field Background */}
+      <StarField mouseX={mousePos.x} mouseY={mousePos.y} />
+
+      {/* Vignette & Ambient Depth Overlay */}
+      <div className="vignette-overlay" />
+
       {/* Loading Overlay */}
       {isLoading && (
         <motion.div
@@ -232,9 +252,9 @@ const FlowInner: React.FC<{
       >
         <Background
           variant={BackgroundVariant.Dots}
-          gap={30}
-          size={1}
-          color="rgba(0, 240, 255, 0.06)"
+          gap={24}
+          size={1.5}
+          color="rgba(0, 240, 255, 0.08)"
         />
       </ReactFlow>
 

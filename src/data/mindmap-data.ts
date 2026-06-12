@@ -614,14 +614,14 @@ function makeEdge(
     animated,
     style: {
       stroke: color,
-      strokeWidth: 2,
-      opacity: 0.4,
+      strokeWidth: 2.5,
+      opacity: 0.55,
     },
     markerEnd: {
       type: MarkerType.ArrowClosed,
       color,
-      width: 16,
-      height: 16,
+      width: 18,
+      height: 18,
     },
   };
 }
